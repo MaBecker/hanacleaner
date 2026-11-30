@@ -199,7 +199,7 @@ def printHelp():
     print(" -ipn    all IP addresses in the block IP table should be in at least these many lists, default = 0  (include all listed IPs)      ")
     print("         ---- INIFILE CONTENT HISTORY ----                                                                                         ")
     print(" -ir     inifile content history retention [days], deletes older inifile content history, default: -1 (not used) (should > 1 year) ")
-    print("         Note: Only supported with 03<SPS<SPS05.                                                                                   ")
+    print("         Note: Only supported with 03<SPS<SPS05   (bug 347632).                                                                                   ")
     print("         ---- INTERVALL  ----                                                                                                      ")
     print(" -hci    hana cleaner interval [days], number days that hanacleaner waits before it restarts, default: -1 (exits after 1 cycle)    ")
     print("         NOTE: Do NOT use if you run hanacleaner in a cron job!                                                                    ")
@@ -1165,8 +1165,8 @@ def clean_pending_emails(pendingEmailsDays, sqlman, logman):
 def defragment(fragmentationLimit, fragmentationDefrag, outputFragmentation, sqlman, logman):
     fragPerPortBefore = run_command(sqlman.hdbsql_jAaxU + " \"SELECT HOST, PORT, USED_SIZE, TOTAL_SIZE from SYS.M_VOLUME_FILES WHERE FILE_TYPE = 'DATA'\" ").splitlines(1)
     fragPerPortBefore = [port.strip('\n').strip('|').split('|') for port in fragPerPortBefore]    
-    fragPerPortBefore = [[elem.strip(' ') for elem in port] for port in fragPerPortBefore]    
-    fragPerPortBefore = [port+[round(((float(port[3])-float(port[2]))/float(port[3])),2)*100] for port in fragPerPortBefore]  
+    fragPerPortBefore = [[elem.strip(' ') for elem in port] for port in fragPerPortBefore]     
+    fragPerPortBefore = [port+[round(((float(port[3])-float(port[2]))/float(port[3])),2)*100 if float(port[3]) > 0 else 0] for port in fragPerPortBefore]  #thanks KF2806 !
     if outputFragmentation:
         log("\nBEFORE FRAGMENTATION:", logman)
         log("Host                Port                Used Space [B]                Total Space [B]               Fragmentation [%]", logman)
@@ -1183,7 +1183,7 @@ def defragment(fragmentationLimit, fragmentationDefrag, outputFragmentation, sql
     fragPerPortAfter = run_command(sqlman.hdbsql_jAaxU + " \"SELECT HOST, PORT, USED_SIZE, TOTAL_SIZE from SYS.M_VOLUME_FILES WHERE FILE_TYPE = 'DATA'\" ").splitlines(1)
     fragPerPortAfter = [port.strip('\n').strip('|').split('|') for port in fragPerPortAfter]    
     fragPerPortAfter = [[elem.strip(' ') for elem in port] for port in fragPerPortAfter]    
-    fragPerPortAfter = [port+[round(((float(port[3])-float(port[2]))/float(port[3])),2)*100] for port in fragPerPortAfter]        
+    fragPerPortAfter = [port+[round(((float(port[3])-float(port[2]))/float(port[3])),2)*100 if float(port[3]) > 0 else 0] for port in fragPerPortAfter]   #thanks KF2806 !
     fragChange = []
     for i in range(len(fragPerPortBefore)):
         if fragPerPortBefore[i][4] > fragPerPortAfter[i][4]:
