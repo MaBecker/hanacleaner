@@ -3,28 +3,26 @@ A house keeping script for SAP HANA
 ---
 
 ### DESCRIPTION:  
-The HANA cleaner is a house keeping script for SAP HANA. It can be used to clean the backup catalog, diagnostic files, alerts, to compress the backup logs, and much more. It should be executed by <sid>adm or, in case you use a CRON job, with the same environment as the <sid>adm. See SAP Note [2399996](https://me.sap.com/notes/2399996) and SAP Note [2400024](https://me.sap.com/notes/2400024). For a list of all input flags execute with  
-   `python hanacleaner.py --help`
-
+HANATransporter helps to automatize transports of repository packages in SAP HANA landscapes.
+The HANA Transporter can transport multiple repository packages from multiple source HANAs to multiple target HANAs.
+The HANA Transporter can be executed from any server with the HANA client installed (i.e. it can but must not be the source or target server).
+This makes it flexible for automatization over the complete HANA landscape, e.g. with cron jobs.
+The HANA Transporter is intended for the case of
+- standalone HANA (since when there is no ABAP then there is no HTA available), and
+- when there is more than one tenant involved for source and/or target (since then HALM won't work)  
+                                                                                                                                                    
+    100% Human Developed Code!
 
 
 ### DISCLAIMER:  
-ANY USAGE OF HANACLEANER ASSUMES THAT YOU HAVE UNDERSTOOD AND AGREED THAT:
-1. HANACleaner is NOT SAP official software, so normal SAP support of HANACleaner cannot be assumed 
-2. HANACleaner is open source 
-3. HANACleaner is provided "as is" 
-4. HANACleaner is to be used on "your own risk" 
-5. HANACleaner is a one-man's hobby; developed, maintained and supported only during non-working hours  
-6. HANACleaner expects "default" HANA environment with no modifications done in the .bashrc or other files
-7. All HANACleaner documentations have to be read and understood before any usage:
-* SAP Note [2399996](https://me.sap.com/notes/2399996)
-* The .pdf file hanacleaner_intro.pdf
-* All output from executing    `python hanacleaner.py --help`  
-8. HANACleaner can help you execute certain SAP HANA tasks automatically but is NOT an attempt to teach you SAP HANA  
-   Therefore it is assumed that you understand all SQL statements that HANACleaner does to make changes in your system  
-   To find out what crucial SQL statements HANACleaner will do without executing them, run with the additional flags  
-           `-es false -os true`  
-   To then learn what those statements do before you executing HANACleaner without "-es false", see SAP HANA Admin Guide or 
-   SAP HANA System Administration Workshops 
-9. HANACleaner is not providing any recommendations, all flags shown in the documentation (see point 6.) are only examples  
-   For recommendations see SAP HANA Administration Workshops or other documentation, like e.g. SAP Note [2400024](https://me.sap.com/notes/2400024)
+ANY USAGE OF HANATRANSPORTER ASSUMES THAT YOU HAVE UNDERSTOOD AND AGREED THAT:
+1. HANATransporter is NOT SAP official software, so normal SAP support of HANACleaner cannot be assumed 
+2. HANATransporter is open source 
+3. HANATransporter is provided "as is" 
+4. HANATransporter is to be used on "your own risk" 
+5. HANATransporter is a one-man's hobby; developed, maintained and supported only during non-working hours  
+6. HANATransporter expects "default" HANA environment with no modifications done in the .bashrc or other files
+7. All HANATransporter documentations have to be read and understood before any usage:
+* The .pdf file hanatransporter.pdf
+* All output from executing    `python hanatransporter.py --help`  
+9. HANATransporter is not providing any recommendations, all flags shown in the documentation (see point 6.) are only examples
